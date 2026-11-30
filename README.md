@@ -104,3 +104,5 @@ npm test         # payoff and paycheck math
 npm run lint
 npm run build
 ```
+
+<!-- Deploys automatically from main via the Railway GitHub app. -->
