@@ -1,0 +1,12 @@
+{
+  "name": "Financial Comeback",
+  "short_name": "Comeback",
+  "description": "A simpler monthly budget. Cover, Cushion, and Crush.",
+  "start_url": "/budget",
+  "display": "standalone",
+  "background_color": "#F3EBDD",
+  "theme_color": "#1E4A38",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

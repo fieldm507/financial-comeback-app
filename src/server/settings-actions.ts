@@ -1,0 +1,94 @@
+"use server";
+
+import bcrypt from "bcryptjs";
+import { prisma } from "@/lib/db";
+import { clearSession, requireUser } from "@/lib/session";
+import { cleanCents, cleanFrequency, cleanName, cleanPassword } from "@/lib/validators";
+import { refreshMoney } from "@/server/ledger";
+import { redirect } from "next/navigation";
+
+export async function updateProfile(input: {
+  name: string;
+  partnerName: string;
+  payFrequency: string;
+  paycheckCents: number;
+  timeZone: string;
+}) {
+  const user = await requireUser();
+  const name = cleanName(input.name, "name");
+  if ("error" in name) return name;
+  const frequency = cleanFrequency(input.payFrequency);
+  if ("error" in frequency) return frequency;
+  const paycheck = cleanCents(input.paycheckCents);
+  if ("error" in paycheck) return paycheck;
+  const zone = input.timeZone.trim() || user.timeZone;
+  try {
+    Intl.DateTimeFormat("en-US", { timeZone: zone }).format(new Date());
+  } catch {
+    return { error: "That time zone isn't one we recognize." };
+  }
+  await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      name: name.name,
+      partnerName: input.partnerName.trim().replace(/\s+/g, " ").slice(0, 60),
+      payFrequency: frequency.frequency,
+      paycheckCents: paycheck.cents,
+      timeZone: zone,
+    },
+  });
+  refreshMoney();
+  return { ok: true as const, message: "Saved." };
+}
+
+export async function setAccountOpen(input: {
+  account: "income" | "recurring" | "personal" | "savings";
+  open: boolean;
+}) {
+  const user = await requireUser();
+  const field = {
+    income: "openedIncome",
+    recurring: "openedRecurring",
+    personal: "openedPersonal",
+    savings: "openedSavings",
+  }[input.account];
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { [field]: input.open },
+  });
+  refreshMoney();
+  return { ok: true as const };
+}
+
+export async function changePassword(input: { current: string; next: string }) {
+  const user = await requireUser();
+  const ok = await bcrypt.compare(input.current, user.passwordHash);
+  if (!ok) return { error: "The current password isn't right." };
+  const next = cleanPassword(input.next);
+  if ("error" in next) return next;
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { passwordHash: await bcrypt.hash(next.password, 10) },
+  });
+  return { ok: true as const, message: "Password updated." };
+}
+
+export async function deleteAccount(input: { confirm: string }) {
+  const user = await requireUser();
+  if (input.confirm.trim() !== "DELETE") {
+    return { error: 'Type DELETE in all caps to remove the account.' };
+  }
+  await prisma.user.delete({ where: { id: user.id } });
+  await clearSession();
+  redirect("/");
+}
+
+export async function dismissMilestone(id: string) {
+  const user = await requireUser();
+  await prisma.milestone.updateMany({
+    where: { id, userId: user.id },
+    data: { seen: true },
+  });
+  refreshMoney();
+  return { ok: true as const };
+}

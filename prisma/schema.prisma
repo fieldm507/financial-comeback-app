@@ -1,0 +1,131 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                     String    @id @default(cuid())
+  email                  String    @unique
+  passwordHash           String
+  name                   String
+  partnerName            String    @default("")
+  timeZone               String    @default("America/Chicago")
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  onboardingDone         Boolean   @default(false)
+  payFrequency           String    @default("biweekly")
+  paycheckCents          Int       @default(0)
+  emergencyFundCents     Int       @default(0)
+  openedIncome           Boolean   @default(false)
+  openedRecurring        Boolean   @default(false)
+  openedPersonal         Boolean   @default(false)
+  openedSavings          Boolean   @default(false)
+  stripeCustomerId       String?
+  stripeSubscriptionId   String?
+  subscriptionStatus     String    @default("none")
+  trialEndsAt            DateTime?
+  currentPeriodEnd       DateTime?
+  billingMode            String    @default("demo")
+  months                 BudgetMonth[]
+  debts                  Debt[]
+  transactions           Transaction[]
+  milestones             Milestone[]
+  balanceLogs            BalanceLog[]
+}
+
+model BudgetMonth {
+  id          String       @id @default(cuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  year        Int
+  month       Int
+  incomeCents Int          @default(0)
+  meetingDone Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  lines       BudgetLine[]
+
+  @@unique([userId, year, month])
+  @@index([userId])
+}
+
+model BudgetLine {
+  id           String        @id @default(cuid())
+  monthId      String
+  month        BudgetMonth   @relation(fields: [monthId], references: [id], onDelete: Cascade)
+  userId       String
+  bucket       String
+  group        String
+  name         String
+  plannedCents Int           @default(0)
+  sortOrder    Int           @default(0)
+  debtId       String?
+  transactions Transaction[]
+
+  @@index([userId])
+  @@index([monthId])
+}
+
+model Debt {
+  id                   String    @id @default(cuid())
+  userId               String
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name                 String
+  balanceCents         Int
+  aprBps               Int
+  minimumCents         Int
+  startingBalanceCents Int
+  paidOffAt            DateTime?
+  archivedAt           DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Transaction {
+  id           String      @id @default(cuid())
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lineId       String?
+  line         BudgetLine? @relation(fields: [lineId], references: [id], onDelete: SetNull)
+  debtId       String?
+  bucket       String
+  categoryName String
+  amountCents  Int
+  date         String
+  note         String      @default("")
+  createdAt    DateTime    @default(now())
+
+  @@index([userId, date])
+}
+
+model Milestone {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key       String
+  title     String
+  detail    String
+  seen      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, key])
+}
+
+model BalanceLog {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind         String
+  debtId       String?
+  balanceCents Int
+  date         String
+  createdAt    DateTime @default(now())
+
+  @@index([userId, date])
+}
