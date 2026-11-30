@@ -3,7 +3,9 @@
 import { prisma } from "@/lib/db";
 import { requireMember } from "@/lib/session";
 import { cleanCents, cleanName } from "@/lib/validators";
+import { minimumsOnlyPhase } from "@/lib/path";
 import { refreshMoney } from "@/server/ledger";
+import { applyMinimumsOnly } from "@/server/minimums";
 import { ensureMonth } from "@/server/month";
 
 export async function savePlan(input: {
@@ -39,8 +41,13 @@ export async function savePlan(input: {
       data: { name: name.name, plannedCents: cents.cents },
     });
   }
+  let message: string | undefined;
+  if (minimumsOnlyPhase(user.pathCompletedThrough)) {
+    const moved = await applyMinimumsOnly(user.id, input.year, input.month);
+    if (moved > 0) message = "This step is minimums only, so that extra went to savings.";
+  }
   refreshMoney();
-  return { ok: true as const };
+  return { ok: true as const, message };
 }
 
 export async function addLine(input: {
@@ -53,6 +60,9 @@ export async function addLine(input: {
   const user = await requireMember();
   const name = cleanName(input.name, "name");
   if ("error" in name) return name;
+  if (input.bucket === "crush" && minimumsOnlyPhase(user.pathCompletedThrough)) {
+    return { error: "Crush stays at $0 on this step. Extra money goes to savings." };
+  }
   const ensured = await ensureMonth(user.id, input.year, input.month);
   const max = ensured.month.lines.reduce((highest, line) => Math.max(highest, line.sortOrder), 0);
   await prisma.budgetLine.create({

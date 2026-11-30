@@ -29,7 +29,7 @@ export async function startCheckout() {
             billingMode: "demo",
           },
     });
-    redirect("/budget");
+    redirect("/path");
   }
 
   try {

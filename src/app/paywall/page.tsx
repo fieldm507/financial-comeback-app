@@ -18,7 +18,7 @@ export const metadata = { title: "Continue" };
 export default async function PaywallPage() {
   const user = await requireUser();
   if (!user.onboardingDone) redirect("/onboarding");
-  if (hasAccess(user)) redirect("/budget");
+  if (hasAccess(user)) redirect("/path");
   const today = zonedToday(user.timeZone);
   const month = await prisma.budgetMonth.findFirst({
     where: { userId: user.id },

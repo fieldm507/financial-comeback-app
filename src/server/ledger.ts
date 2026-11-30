@@ -4,7 +4,7 @@ import { sortPayoffOrder } from "@/lib/payoff";
 import { ensureMonth } from "@/server/month";
 
 export function refreshMoney() {
-  for (const path of ["/budget", "/spend", "/debts", "/fund", "/accounts", "/history", "/more", "/paywall"]) {
+  for (const path of ["/path", "/budget", "/spend", "/debts", "/fund", "/accounts", "/history", "/more", "/paywall"]) {
     revalidatePath(path);
   }
 }

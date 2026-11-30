@@ -9,7 +9,7 @@ export const metadata = { title: "Get started" };
 export default async function OnboardingPage() {
   const user = await requireUser();
   if (user.onboardingDone) {
-    redirect(hasAccess(user) ? "/budget" : "/paywall");
+    redirect(hasAccess(user) ? "/path" : "/paywall");
   }
   return <OnboardingWizard firstName={user.name.split(" ")[0] || user.name} />;
 }

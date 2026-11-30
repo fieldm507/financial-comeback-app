@@ -10,6 +10,7 @@ import { refreshSubscription } from "@/lib/stripe";
 import { prisma } from "@/lib/db";
 import { ensureMonth, findMonth } from "@/server/month";
 import type { Bucket, LineGroup } from "@/lib/constants";
+import { minimumsOnlyPhase } from "@/lib/path";
 
 export const metadata = { title: "Plan" };
 
@@ -91,6 +92,7 @@ export default async function BudgetPage({
         }))}
         emergencyFundCents={user.emergencyFundCents}
         smallDebtCents={user.smallDebtThresholdCents}
+        minimumsOnly={minimumsOnlyPhase(user.pathCompletedThrough)}
         carried={result.carried}
       />
       <MeetingCard

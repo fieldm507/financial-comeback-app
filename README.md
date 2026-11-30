@@ -86,7 +86,7 @@ They can cancel in the billing portal before day 30 and pay nothing. If they can
 
 1. Create an account with email and password. Anyone with the link can sign up.
 2. Walk through setup: paycheck, bills, everyday spending, debts, and what’s already saved.
-3. Save the plan, then start the free month.
+3. Save the plan, then start the free month. You land on Your Comeback Path: four accounts, a finished budget, one calm month, one month of savings, then crushing the debt.
 4. Each month, give every dollar a job. The plan carries forward.
 5. Log spending, payments, and savings as they happen.
 6. On payday, follow the four-account transfers.

@@ -11,7 +11,7 @@ import { addMonths, formatMonth } from "@/lib/dates";
 import { formatMoney, sum } from "@/lib/money";
 import { cushionProgress } from "@/lib/plan";
 import { projectPayoff, type DebtInput } from "@/lib/payoff";
-import { resultError } from "@/lib/result";
+import { resultError, resultMessage } from "@/lib/result";
 import { addLine, deleteLine, savePlan } from "@/server/plan-actions";
 
 export type EditorLine = {
@@ -33,6 +33,7 @@ export function BudgetEditor({
   debts,
   emergencyFundCents,
   smallDebtCents,
+  minimumsOnly,
   carried,
 }: {
   year: number;
@@ -43,6 +44,7 @@ export function BudgetEditor({
   debts: DebtInput[];
   emergencyFundCents: number;
   smallDebtCents: number;
+  minimumsOnly?: boolean;
   carried: boolean;
 }) {
   const router = useRouter();
@@ -96,7 +98,7 @@ export function BudgetEditor({
       setError(problem);
       return false;
     }
-    setStatus("Saved");
+    setStatus(resultMessage(result) ?? "Saved");
     router.refresh();
     return true;
   }
@@ -110,6 +112,11 @@ export function BudgetEditor({
 
   return (
     <div className="flex flex-col gap-5">
+      {minimumsOnly ? (
+        <p className="rounded-2xl bg-secondary px-4 py-3 text-sm">
+          You're on the part of the path where you pay minimums only. Extra money goes to savings, and Crush stays at $0.
+        </p>
+      ) : null}
       <section className="rounded-3xl bg-card px-5 py-6 ring-1 ring-foreground/10">
         <p className="text-sm text-muted-foreground">Left to assign</p>
         <p className={`font-display text-6xl font-medium tracking-tight ${left < 0 ? "text-crush" : "text-foreground"}`}>

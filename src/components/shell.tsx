@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   ArrowDown,
+  Flag,
   Menu,
   Receipt,
-  Shield,
   Wallet,
 } from "lucide-react";
 import { Logo } from "@/components/logo";
@@ -17,10 +17,10 @@ import { formatLongDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 
 const NAV = [
+  { href: "/path", label: "Path", icon: Flag },
   { href: "/budget", label: "Plan", icon: Wallet },
   { href: "/spend", label: "Spend", icon: Receipt },
   { href: "/debts", label: "Debts", icon: ArrowDown },
-  { href: "/fund", label: "Savings", icon: Shield },
   { href: "/more", label: "More", icon: Menu },
 ];
 
@@ -45,7 +45,7 @@ export function Shell({
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-6xl">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border/80 bg-card/80 px-4 py-6 md:flex">
-        <Logo href="/budget" />
+        <Logo href="/path" />
         <nav className="mt-8 flex flex-col gap-1" aria-label="Main">
           {NAV.map((item) => (
             <NavLink key={item.href} item={item} pathname={pathname} />
@@ -121,7 +121,7 @@ function NavLink({
 
 function isActive(href: string, pathname: string) {
   if (href === "/more") {
-    return ["/more", "/accounts", "/history", "/settings"].some((path) => pathname.startsWith(path));
+    return ["/more", "/accounts", "/history", "/fund", "/settings"].some((path) => pathname.startsWith(path));
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

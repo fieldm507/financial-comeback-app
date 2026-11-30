@@ -4,6 +4,16 @@ export const metadata = { title: "More" };
 
 const LINKS = [
   {
+    href: "/path",
+    title: "Your Comeback Path",
+    text: "The step you're on, and the ones you've already finished.",
+  },
+  {
+    href: "/fund",
+    title: "Emergency fund",
+    text: "The longer view: one month, then three, then six.",
+  },
+  {
     href: "/accounts",
     title: "Payday transfers",
     text: "The four accounts, and how much to move each paycheck.",

@@ -10,7 +10,7 @@ export default async function LoginPage() {
   const user = await getCurrentUser();
   if (user) {
     if (!user.onboardingDone) redirect("/onboarding");
-    redirect(hasAccess(user) ? "/budget" : "/paywall");
+    redirect(hasAccess(user) ? "/path" : "/paywall");
   }
   return (
     <AuthCard

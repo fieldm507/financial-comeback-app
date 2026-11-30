@@ -22,6 +22,8 @@ model User {
   paycheckCents          Int       @default(0)
   emergencyFundCents     Int       @default(0)
   smallDebtThresholdCents Int      @default(200000)
+  pathCompletedThrough    Int      @default(0)
+  pathStep3StartedOn      String   @default("")
   openedIncome           Boolean   @default(false)
   openedRecurring        Boolean   @default(false)
   openedPersonal         Boolean   @default(false)

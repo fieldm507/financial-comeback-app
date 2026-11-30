@@ -88,7 +88,7 @@ export async function createCheckoutSession(user: {
     },
     payment_method_collection: "always",
     allow_promotion_codes: true,
-    success_url: `${appUrl()}/budget?checkout=success`,
+    success_url: `${appUrl()}/path?checkout=success`,
     cancel_url: `${appUrl()}/paywall?checkout=cancel`,
   });
   if (!session.url) throw new Error("Stripe did not return a checkout link");

@@ -26,7 +26,7 @@ export async function completeOnboarding(input: {
 }) {
   const user = await requireUser();
   if (user.onboardingDone) {
-    redirect(hasAccess(user) ? "/budget" : "/paywall");
+    redirect(hasAccess(user) ? "/path" : "/paywall");
   }
 
   const frequency = cleanFrequency(input.payFrequency);

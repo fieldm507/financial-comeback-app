@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { setAccountOpen } from "@/server/settings-actions";
 
@@ -13,6 +14,7 @@ export function AccountToggle({
   open: boolean;
   label: string;
 }) {
+  const router = useRouter();
   const [checked, setChecked] = useState(open);
   const [pending, setPending] = useState(false);
   return (
@@ -26,6 +28,7 @@ export function AccountToggle({
           setPending(true);
           await setAccountOpen({ account, open: next });
           setPending(false);
+          router.refresh();
         }}
       />
       <span>{label}</span>

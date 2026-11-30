@@ -26,7 +26,7 @@ export async function signup(input: {
   }
 
   const existing = await getCurrentUser();
-  if (existing) redirect("/budget");
+  if (existing) redirect("/path");
 
   try {
     const user = await prisma.user.create({
@@ -61,7 +61,7 @@ export async function login(input: { email: string; password: string }) {
   if (!ok) return { error: "That email and password don't match." };
   await setSession(user.id);
   if (!user.onboardingDone) redirect("/onboarding");
-  redirect("/budget");
+  redirect("/path");
 }
 
 export async function logout() {
