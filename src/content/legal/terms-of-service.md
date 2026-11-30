@@ -27,7 +27,7 @@ You must be at least 18 years old and able to enter a binding contract to use th
 - Give us accurate information when you sign up, and keep your email address current.
 - Keep your password private. You're responsible for activity under your account.
 - One person per account. You can add a partner's name and plan together, but please don't share or resell access.
-- Tell us right away at CONTACT_EMAIL_PLACEHOLDER if you think someone else has gotten into your account.
+- Tell us right away at mark@financialcomeback.app if you think someone else has gotten into your account.
 
 ## 5. Your information
 
@@ -63,7 +63,7 @@ We may suspend or close accounts that break these rules.
 
 ## 8. Refunds
 
-Payments are non-refundable, and we don't give refunds or credits for partial months or unused time, except where the law requires it. If you think you were charged by mistake, email CONTACT_EMAIL_PLACEHOLDER and we'll look into it.
+Payments are non-refundable, and we don't give refunds or credits for partial months or unused time, except where the law requires it. If you think you were charged by mistake, email mark@financialcomeback.app and we'll look into it.
 
 ## 9. Our content
 
@@ -120,4 +120,4 @@ We may update these Terms. We'll change the effective date at the top, and if a 
 
 Mark Field, doing business as Financial Comeback with Mark
 Idaho, USA
-Email: CONTACT_EMAIL_PLACEHOLDER
+Email: mark@financialcomeback.app

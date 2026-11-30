@@ -4,7 +4,7 @@
 
 This Privacy Policy explains what information the Financial Comeback app collects, why, and what we do with it. The app runs at https://financialcomeback.app. It is operated by Mark Field, doing business as Financial Comeback with Mark, in Idaho, USA ("we," "us," or "our").
 
-If you have a question about this policy or your information, email CONTACT_EMAIL_PLACEHOLDER.
+If you have a question about this policy or your information, email mark@financialcomeback.app.
 
 ## The short version
 
@@ -89,10 +89,10 @@ No system is perfectly secure. If we learn of a breach that affects your persona
 
 - **See and correct your information:** everything you've entered is visible in the app, and you can edit it there. You can change your name, paycheck, and time zone in Settings.
 - **Delete your account:** go to Settings, choose Delete account, and type DELETE to confirm. This permanently removes your account and budget data. **Deleting your account in the app does not cancel your Stripe subscription by itself**, so cancel in the billing portal (Settings and billing) first, or email us and we'll cancel it for you.
-- **Get a copy of your information:** the app doesn't have a download button yet. Email CONTACT_EMAIL_PLACEHOLDER and we'll send you a copy.
+- **Get a copy of your information:** the app doesn't have a download button yet. Email mark@financialcomeback.app and we'll send you a copy.
 - **Other requests:** you can email us to ask what information we have about you, to correct or delete it, or to ask any other question about your privacy.
 
-Depending on where you live, including California and other states with privacy laws, you may have the right to know what personal information we collect and how we use and disclose it, to get a copy of it, to have it corrected or deleted, and to opt out of its sale or use for targeted advertising (we don't do either). You can make any of these requests by emailing CONTACT_EMAIL_PLACEHOLDER. We may need to confirm the request comes from the account's email address. You can use an authorized agent where the law allows. We won't treat you differently for using any of these rights.
+Depending on where you live, including California and other states with privacy laws, you may have the right to know what personal information we collect and how we use and disclose it, to get a copy of it, to have it corrected or deleted, and to opt out of its sale or use for targeted advertising (we don't do either). You can make any of these requests by emailing mark@financialcomeback.app. We may need to confirm the request comes from the account's email address. You can use an authorized agent where the law allows. We won't treat you differently for using any of these rights.
 
 ## Children
 
@@ -110,4 +110,4 @@ If we change this policy, we'll update the effective date at the top. If a chang
 
 Mark Field, doing business as Financial Comeback with Mark
 Idaho, USA
-Email: CONTACT_EMAIL_PLACEHOLDER
+Email: mark@financialcomeback.app

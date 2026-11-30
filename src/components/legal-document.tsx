@@ -39,7 +39,7 @@ function parse(markdown: string): Block[] {
 }
 
 function Inline({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+[^\s).,])/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|[\w.+-]+@[\w-]+\.[\w.-]*\w|https?:\/\/[^\s)]+[^\s).,])/g);
   return (
     <>
       {parts.map((part, index) => {
@@ -55,6 +55,13 @@ function Inline({ text }: { text: string }) {
             <code key={index} className="rounded bg-muted px-1 py-0.5 text-sm">
               {part.slice(1, -1)}
             </code>
+          );
+        }
+        if (/^[\w.+-]+@[\w-]+\.[\w.-]*\w$/.test(part)) {
+          return (
+            <a key={index} href={`mailto:${part}`} className="underline underline-offset-2">
+              {part}
+            </a>
           );
         }
         if (/^https?:\/\//.test(part)) {
