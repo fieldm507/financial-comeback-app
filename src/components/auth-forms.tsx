@@ -134,6 +134,17 @@ export function SignupForm() {
       <Button type="submit" size="touch" disabled={pending}>
         {pending ? "Creating…" : "Create my account"}
       </Button>
+      <p className="text-center text-xs text-muted-foreground">
+        By creating an account you agree to the{" "}
+        <Link href="/terms" className="underline underline-offset-2">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
+      </p>
       <p className="text-center text-sm text-muted-foreground">
         Already have one?{" "}
         <Link href="/login" className="font-medium text-foreground underline underline-offset-2">

@@ -28,6 +28,16 @@ const LINKS = [
     title: "Settings and billing",
     text: "Your name, paycheck, password, and the $9 subscription.",
   },
+  {
+    href: "/terms",
+    title: "Terms of Service",
+    text: "The rules for using the app and the subscription.",
+  },
+  {
+    href: "/privacy",
+    title: "Privacy Policy",
+    text: "What the app stores, who sees it, and how to delete it.",
+  },
 ];
 
 export default function MorePage() {

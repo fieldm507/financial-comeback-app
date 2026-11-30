@@ -7,6 +7,8 @@ const PUBLIC_PATHS = new Set([
   "/login",
   "/signup",
   "/pricing",
+  "/privacy",
+  "/terms",
   "/api/stripe/webhook",
   "/api/health",
 ]);

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { PricingCard } from "@/components/pricing-card";
+import { SiteFooter } from "@/components/site-footer";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -164,9 +165,7 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-border/80 py-6 text-sm text-muted-foreground">
-        Financial Comeback with Mark. Cover, Cushion, Crush.
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
