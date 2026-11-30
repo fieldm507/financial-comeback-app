@@ -8,7 +8,7 @@ COPY . .
 
 # Inlined into the browser bundle at build time. Railway should pass the
 # public https address as a build argument. No Stripe keys or database.
-ARG NEXT_PUBLIC_APP_URL=https://financial-comeback-app-production.up.railway.app
+ARG NEXT_PUBLIC_APP_URL=https://financialcomeback.app
 ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 
 # prisma generate only reads this variable. It does not open a database.
