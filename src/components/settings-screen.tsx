@@ -308,7 +308,7 @@ function DeleteForm() {
     >
       <h2 className="font-display text-2xl font-medium">Delete account</h2>
       <p className="text-sm text-muted-foreground">
-        This removes your budget, debts, and spending. It does not cancel billing, so cancel the subscription above first. Type DELETE to confirm.
+        This removes your budget, debts, and spending for good. It also cancels your subscription right away, with no refund for the current period. Type DELETE to confirm.
       </p>
       <Input aria-label="Type DELETE" value={confirm} onChange={(event) => setConfirm(event.target.value)} />
       {error ? <p className="text-sm text-destructive">{error}</p> : null}

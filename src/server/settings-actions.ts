@@ -5,6 +5,8 @@ import { prisma } from "@/lib/db";
 import { clearSession, requireUser } from "@/lib/session";
 import { cleanCents, cleanFrequency, cleanName, cleanPassword } from "@/lib/validators";
 import { refreshMoney } from "@/server/ledger";
+import { cancelSubscriptionsForDeletion } from "@/lib/account-deletion";
+import { getStripe } from "@/lib/stripe";
 import { redirect } from "next/navigation";
 
 export async function updateProfile(input: {
@@ -94,6 +96,10 @@ export async function deleteAccount(input: { confirm: string }) {
   if (input.confirm.trim() !== "DELETE") {
     return { error: 'Type DELETE in all caps to remove the account.' };
   }
+  // Stop billing first. If Stripe can't confirm, keep the account.
+  const stripe = process.env.STRIPE_SECRET_KEY ? getStripe() : null;
+  const billing = await cancelSubscriptionsForDeletion(user, stripe);
+  if ("error" in billing) return billing;
   await prisma.user.delete({ where: { id: user.id } });
   await clearSession();
   redirect("/");

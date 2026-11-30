@@ -59,7 +59,7 @@ We may suspend or close accounts that break these rules.
 - **Locked accounts.** If your free month ends without an active subscription, or your subscription is canceled or lapses, the app is locked, but your budget data is kept. It's there when you come back, unless you delete your account.
 - **Price changes.** We may change the price. If we do, we'll tell you at least 30 days before it applies to you, and you can cancel before then.
 - **Promo codes.** Promotional codes are subject to the terms shown when you use them and have no cash value.
-- **Deleting your account doesn't cancel billing.** Cancel your subscription in the billing portal before deleting your account, or email us and we'll cancel it for you.
+- **Deleting your account cancels billing.** When you delete your account in Settings, your subscription is canceled immediately. You lose access right away, and there's no refund for the rest of the current billing period. If you'd rather keep access until the period ends, cancel in the billing portal first and delete your account later. If we can't cancel the subscription at that moment, your account isn't deleted, so you're never billed for an account that's gone.
 
 ## 8. Refunds
 
@@ -77,7 +77,7 @@ We're improving the app over time, so features may be added, changed, or removed
 
 ## 11. Ending your account
 
-You can stop using the app at any time. To close your account, cancel your subscription and then delete your account in Settings.
+You can stop using the app at any time. To close your account, delete it in Settings. That also cancels your subscription right away.
 
 We may suspend or end your account if you break these Terms, don't pay, or if we need to for legal or security reasons. Where it's reasonable, we'll tell you first.
 

@@ -71,7 +71,7 @@ We don't use advertising cookies, analytics cookies, or tracking pixels. Stripe 
 ## How long we keep it
 
 - **While you have an account:** we keep your information so the app works. If your free month ends or your subscription is canceled or lapses, your account is locked, but your budget data stays saved so it's there if you come back.
-- **When you delete your account:** your account and all of your budget data (budgets, debts, spending, balances, milestones) are removed from the app's database right away.
+- **When you delete your account:** your subscription is canceled, and your account and all of your budget data (budgets, debts, spending, balances, milestones) are removed from the app's database right away.
 - **Payment records:** Stripe keeps its own records of your subscription and payments, and we may keep basic billing records as long as needed for tax and accounting.
 - **Backups and logs:** copies may remain in server logs or backups for a limited time before they're overwritten.
 
@@ -88,7 +88,7 @@ No system is perfectly secure. If we learn of a breach that affects your persona
 ## Your choices and rights
 
 - **See and correct your information:** everything you've entered is visible in the app, and you can edit it there. You can change your name, paycheck, and time zone in Settings.
-- **Delete your account:** go to Settings, choose Delete account, and type DELETE to confirm. This permanently removes your account and budget data. **Deleting your account in the app does not cancel your Stripe subscription by itself**, so cancel in the billing portal (Settings and billing) first, or email us and we'll cancel it for you.
+- **Delete your account:** go to Settings, choose Delete account, and type DELETE to confirm. This permanently removes your account and budget data, and it also cancels your subscription with Stripe right away, with no refund for the current billing period. If the subscription can't be canceled at that moment, your account isn't deleted, and you can try again or email mark@financialcomeback.app.
 - **Get a copy of your information:** the app doesn't have a download button yet. Email mark@financialcomeback.app and we'll send you a copy.
 - **Other requests:** you can email us to ask what information we have about you, to correct or delete it, or to ask any other question about your privacy.
 
