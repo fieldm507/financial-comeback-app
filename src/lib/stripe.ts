@@ -6,6 +6,7 @@ export function stripeConfigured() {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID);
 }
 
+/** Checkout and the billing portal always return to APP_URL. */
 export function appUrl() {
   const value = process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "http://127.0.0.1:43123";
   return value.replace(/\/$/, "");

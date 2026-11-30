@@ -46,7 +46,7 @@ A small always-on app is usually a few dollars a month. That is the whole hostin
 | `STRIPE_WEBHOOK_SECRET` | from Stripe, below |
 | `STRIPE_PRICE_ID` | from Stripe, below |
 
-5. Deploy. Railway prints a public URL. Put that same URL back into `APP_URL` and `NEXT_PUBLIC_APP_URL`, then deploy once more so the billing links match.
+5. Deploy. The container creates `/data` if needed, runs `prisma db push`, then listens on `0.0.0.0:$PORT` (Railway sets `PORT=3000`). Checkout and the billing portal send people back to `APP_URL`. `NEXT_PUBLIC_APP_URL` is also a Docker build argument, so set it before the image is built. The webhook path is `/api/stripe/webhook`.
 
 The database file lives on the volume. Don’t delete the volume. That file is everyone’s budgets.
 

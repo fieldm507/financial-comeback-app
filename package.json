@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -p 43123 -H 0.0.0.0",
     "build": "prisma generate && next build",
-    "start": "next start -p 43123 -H 0.0.0.0",
+    "start": "next start -H 0.0.0.0 -p ${PORT:-3000}",
     "lint": "eslint",
     "test": "tsx --test src/lib/payoff.test.ts src/lib/plan.test.ts src/lib/path.test.ts",
     "db:push": "prisma db push"
