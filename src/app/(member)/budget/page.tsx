@@ -90,6 +90,7 @@ export default async function BudgetPage({
           minimumCents: debt.minimumCents,
         }))}
         emergencyFundCents={user.emergencyFundCents}
+        smallDebtCents={user.smallDebtThresholdCents}
         carried={result.carried}
       />
       <MeetingCard

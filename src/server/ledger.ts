@@ -1,6 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/db";
-import { sortForSnowball } from "@/lib/payoff";
+import { sortPayoffOrder } from "@/lib/payoff";
 import { ensureMonth } from "@/server/month";
 
 export function refreshMoney() {
@@ -9,11 +9,14 @@ export function refreshMoney() {
   }
 }
 
-export async function snowballTarget(userId: string) {
-  const debts = await prisma.debt.findMany({
-    where: { userId, archivedAt: null, paidOffAt: null, balanceCents: { gt: 0 } },
-  });
-  return sortForSnowball(debts)[0] ?? null;
+export async function payoffTarget(userId: string) {
+  const [debts, user] = await Promise.all([
+    prisma.debt.findMany({
+      where: { userId, archivedAt: null, paidOffAt: null, balanceCents: { gt: 0 } },
+    }),
+    prisma.user.findUnique({ where: { id: userId }, select: { smallDebtThresholdCents: true } }),
+  ]);
+  return sortPayoffOrder(debts, user?.smallDebtThresholdCents)[0] ?? null;
 }
 
 export async function recordDebtChange(input: {

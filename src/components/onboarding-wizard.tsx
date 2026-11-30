@@ -9,14 +9,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   BILL_SUGGESTIONS,
+  DEFAULT_SMALL_DEBT_CENTS,
   FREQUENCIES,
   LIFE_DEFAULTS,
   LIFE_SUGGESTIONS,
   type PayFrequency,
 } from "@/lib/constants";
-import { formatMoney, sum } from "@/lib/money";
+import { formatMoney, parseApr, sum } from "@/lib/money";
 import { monthlyIncomeFromPaycheck } from "@/lib/plan";
-import { sortForSnowball } from "@/lib/payoff";
+import { sortPayoffOrder } from "@/lib/payoff";
 import { completeOnboarding } from "@/server/onboarding-actions";
 import { logout } from "@/server/auth-actions";
 
@@ -120,14 +121,14 @@ export function OnboardingWizard({ firstName }: { firstName: string }) {
   const income = monthlyIncomeFromPaycheck(paycheckCents, frequency);
   const cover = sum([...bills, ...personal].map((row) => row.cents)) + sum(debts.map((debt) => debt.minimumCents));
   const left = income - cover - cushionCents - crushCents;
-  const smallest = sortForSnowball(
+  const nextDebt = sortPayoffOrder(
     debts
       .filter((debt) => debt.balanceCents > 0 && debt.name.trim())
       .map((debt) => ({
         id: debt.key,
         name: debt.name.trim(),
         balanceCents: debt.balanceCents,
-        aprBps: 0,
+        aprBps: parseApr(debt.apr) ?? 0,
         minimumCents: debt.minimumCents,
       })),
   )[0];
@@ -362,8 +363,10 @@ export function OnboardingWizard({ firstName }: { firstName: string }) {
             <div className="flex flex-col gap-2">
               <Label>Crush this month</Label>
               <MoneyField label="Crush" cents={crushCents} onChange={setCrushCents} />
-              {smallest ? (
-                <p className="text-sm text-muted-foreground">Extra debt payments go to {smallest.name} first.</p>
+              {nextDebt ? (
+                <p className="text-sm text-muted-foreground">
+                  Extra payments go to {nextDebt.name} first. Debts of {formatMoney(DEFAULT_SMALL_DEBT_CENTS)} or less come before the higher interest rates. You can change that cutoff later.
+                </p>
               ) : null}
             </div>
             <div className="flex flex-col gap-2">

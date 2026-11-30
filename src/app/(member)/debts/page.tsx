@@ -1,6 +1,7 @@
 import { DebtScreen } from "@/components/debt-screen";
 import { prisma } from "@/lib/db";
 import { zonedToday } from "@/lib/dates";
+import { DEFAULT_SMALL_DEBT_CENTS } from "@/lib/constants";
 import { sum } from "@/lib/money";
 import { requireMember } from "@/lib/session";
 import { ensureMonth } from "@/server/month";
@@ -25,6 +26,7 @@ export default async function DebtsPage() {
       month={today.month}
       today={today.iso}
       crushCents={crushCents}
+      smallDebtCents={user.smallDebtThresholdCents ?? DEFAULT_SMALL_DEBT_CENTS}
       debts={debts.map((debt) => ({
         id: debt.id,
         name: debt.name,

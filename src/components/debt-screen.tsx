@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MoneyField } from "@/components/money-field";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -18,6 +19,7 @@ import { formatApr, formatMoney } from "@/lib/money";
 import { monthlyInterest, projectPayoff, type DebtInput } from "@/lib/payoff";
 import { resultError, resultMessage } from "@/lib/result";
 import { addDebt, archiveDebt, logPayment, setDebtBalance, updateDebt } from "@/server/debt-actions";
+import { setSmallDebtThreshold } from "@/server/settings-actions";
 
 export type DebtView = DebtInput & {
   startingBalanceCents: number;
@@ -27,19 +29,26 @@ export type DebtView = DebtInput & {
 export function DebtScreen({
   debts,
   crushCents,
+  smallDebtCents,
   year,
   month,
   today,
 }: {
   debts: DebtView[];
   crushCents: number;
+  smallDebtCents: number;
   year: number;
   month: number;
   today: string;
 }) {
   const open = debts.filter((debt) => !debt.paidOff && debt.balanceCents > 0);
   const wins = debts.filter((debt) => debt.paidOff || debt.balanceCents === 0);
-  const projection = projectPayoff(open, crushCents);
+  const projection = projectPayoff(open, crushCents, smallDebtCents);
+  const ordered = [...open].sort((a, b) => {
+    const aOrder = projection.perDebt.find((item) => item.id === a.id)?.order ?? 99;
+    const bOrder = projection.perDebt.find((item) => item.id === b.id)?.order ?? 99;
+    return aOrder - bOrder;
+  });
   const when =
     projection.months && projection.months > 0
       ? formatMonth(addMonths(year, month, projection.months - 1).year, addMonths(year, month, projection.months - 1).month)
@@ -57,15 +66,17 @@ export function DebtScreen({
             ? "Give the Crush dollars a new job, usually Cushion."
             : projection.stalled
               ? "The minimums aren't covering the interest. Raising Crush, even a little, changes the date."
-              : `If you keep putting ${formatMoney(crushCents)} extra on the smallest one. About ${formatMoney(projection.totalInterestCents)} of the remaining path is interest.`}
+              : `Keep this Crush amount and the extra follows the order below. About ${formatMoney(projection.totalInterestCents)} of that path is interest.`}
         </p>
       </section>
 
+      <SmallDebtCutoff cents={smallDebtCents} />
+
       <p className="text-sm text-muted-foreground">
-        Pay the minimum on all of them. Put the extra on the smallest balance. If two balances match, the higher interest rate goes first.
+        Pay the minimum on every debt. Extra money goes to small debts first — anything at or under {formatMoney(smallDebtCents)}, smallest balance first. When those are gone, the extra moves to the highest interest rate, then the next. A paid-off minimum rolls to the next debt in that order.
       </p>
 
-      {open.map((debt) => {
+      {ordered.map((debt) => {
         const projected = projection.perDebt.find((item) => item.id === debt.id);
         const payoff = projected?.payoffMonthIndex
           ? formatMonth(
@@ -80,7 +91,9 @@ export function DebtScreen({
           <article key={debt.id} className="rounded-3xl bg-card p-4 ring-1 ring-foreground/10">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs text-muted-foreground">#{projected?.order ?? ""} · smallest first</p>
+                <p className="text-xs text-muted-foreground">
+                  #{projected?.order ?? ""} · {projected?.small ? "small debt" : "by interest rate"}
+                </p>
                 <h2 className="font-display text-2xl font-medium">{debt.name}</h2>
               </div>
               <p className="text-right font-medium tabular-nums">{formatMoney(debt.balanceCents)}</p>
@@ -92,7 +105,7 @@ export function DebtScreen({
             <p className="mt-2 text-sm">Gone by {payoff}</p>
             {debt.minimumCents < interest ? (
               <p className="mt-2 text-sm text-crush">
-                The minimum doesn't cover the interest, so this can grow while smaller debts get the extra. When those are gone, the payment rolls here.
+                The minimum doesn't cover the interest, so this can grow while the extra is aimed at an earlier debt. When that one is gone, the payment rolls here.
               </p>
             ) : null}
             <DebtTools debt={debt} today={today} />
@@ -116,6 +129,48 @@ export function DebtScreen({
         </section>
       ) : null}
     </div>
+  );
+}
+
+function SmallDebtCutoff({ cents }: { cents: number }) {
+  const router = useRouter();
+  const [value, setValue] = useState(cents);
+  const valueRef = useRef(cents);
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    valueRef.current = cents;
+    setValue(cents);
+  }, [cents]);
+
+  return (
+    <section className="rounded-3xl bg-card p-4 ring-1 ring-foreground/10">
+      <Label htmlFor="small-debt-cutoff">A small debt is at or under</Label>
+      <div className="mt-2">
+        <MoneyField
+          id="small-debt-cutoff"
+          label="Small debt cutoff"
+          cents={value}
+          onChange={(next) => {
+            valueRef.current = next;
+            setValue(next);
+          }}
+          onBlur={async () => {
+            const next = valueRef.current;
+            if (next === cents) return;
+            setStatus("Saving…");
+            const result = await setSmallDebtThreshold(next);
+            const problem = resultError(result);
+            setStatus(problem ?? "Saved");
+            if (!problem) router.refresh();
+          }}
+        />
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        Change this if “small” means a different number for you. The order below updates when you leave the box.
+      </p>
+      {status ? <p className="mt-1 text-xs text-muted-foreground">{status}</p> : null}
+    </section>
   );
 }
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { MoneyField } from "@/components/money-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,6 +36,7 @@ export function SettingsScreen({
     partnerName: string;
     payFrequency: PayFrequency;
     paycheckCents: number;
+    smallDebtThresholdCents: number;
     timeZone: string;
     subscriptionStatus: string;
     trialEndsAt: string | null;
@@ -72,6 +74,7 @@ function ProfileForm({
     partnerName: string;
     payFrequency: PayFrequency;
     paycheckCents: number;
+    smallDebtThresholdCents: number;
     timeZone: string;
   };
 }) {
@@ -79,6 +82,7 @@ function ProfileForm({
   const [partnerName, setPartnerName] = useState(user.partnerName);
   const [payFrequency, setPayFrequency] = useState(user.payFrequency);
   const [paycheck, setPaycheck] = useState((user.paycheckCents / 100).toString());
+  const [smallDebtCents, setSmallDebtCents] = useState(user.smallDebtThresholdCents);
   const [timeZone, setTimeZone] = useState(
     ZONES.includes(user.timeZone) ? user.timeZone : "America/Chicago",
   );
@@ -100,6 +104,7 @@ function ProfileForm({
           partnerName,
           payFrequency,
           paycheckCents: Number.isFinite(dollars) ? Math.round(dollars * 100) : -1,
+          smallDebtThresholdCents: smallDebtCents,
           timeZone,
         });
         setPending(false);
@@ -143,6 +148,16 @@ function ProfileForm({
       <Input id="paycheck" inputMode="decimal" value={paycheck} onChange={(event) => setPaycheck(event.target.value)} />
       <p className="text-xs text-muted-foreground">
         This changes the payday math. A month's plan stays as you set it, so an extra paycheck doesn't surprise you.
+      </p>
+      <Label htmlFor="small-debt">Small debt cutoff</Label>
+      <MoneyField
+        id="small-debt"
+        label="Small debt cutoff"
+        cents={smallDebtCents}
+        onChange={setSmallDebtCents}
+      />
+      <p className="text-xs text-muted-foreground">
+        Debts at or under this amount are paid smallest first. After those are gone, extra money goes to the highest interest rate.
       </p>
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
       {message ? <p className="text-sm text-primary">{message}</p> : null}

@@ -2,6 +2,7 @@ export const APP_NAME = "Financial Comeback";
 export const BRAND_LINE = "Financial Comeback with Mark";
 export const PRICE_LABEL = "$9";
 export const TRIAL_DAYS = 30;
+export const DEFAULT_SMALL_DEBT_CENTS = 200_000;
 export const MAX_CENTS = 1_000_000_000;
 
 export type PayFrequency = "weekly" | "biweekly" | "semimonthly" | "monthly";

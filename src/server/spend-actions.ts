@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { monthBounds, monthFromIso } from "@/lib/dates";
 import { requireMember } from "@/lib/session";
 import { cleanCents, cleanDate } from "@/lib/validators";
-import { changeEmergencyFund, recordDebtChange, refreshMoney, snowballTarget, undoTransaction } from "@/server/ledger";
+import { changeEmergencyFund, payoffTarget, recordDebtChange, refreshMoney, undoTransaction } from "@/server/ledger";
 import { ensureMonth } from "@/server/month";
 
 export async function addSpend(input: {
@@ -49,7 +49,7 @@ export async function addSpend(input: {
       ? await prisma.debt.findFirst({
           where: { id: line.debtId, userId: user.id, archivedAt: null },
         })
-      : await snowballTarget(user.id);
+      : await payoffTarget(user.id);
     if (!debt || debt.balanceCents <= 0) {
       return { error: "Add a debt first, or log this under Cover." };
     }

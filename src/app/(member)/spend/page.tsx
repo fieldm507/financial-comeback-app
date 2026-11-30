@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { monthBounds, monthIndex, parseMonthKey, zonedToday, formatDay } from "@/lib/dates";
 import { formatMoney, sum } from "@/lib/money";
 import { requireMember } from "@/lib/session";
-import { sortForSnowball } from "@/lib/payoff";
+import { sortPayoffOrder } from "@/lib/payoff";
 import { ensureMonth, findMonth } from "@/server/month";
 import type { Bucket } from "@/lib/constants";
 import { BUCKETS } from "@/lib/constants";
@@ -54,7 +54,7 @@ export default async function SpendPage({
   const debts = await prisma.debt.findMany({
     where: { userId: user.id, archivedAt: null, balanceCents: { gt: 0 } },
   });
-  const target = sortForSnowball(debts)[0];
+  const target = sortPayoffOrder(debts, user.smallDebtThresholdCents)[0];
 
   return (
     <div className="flex flex-col gap-5">

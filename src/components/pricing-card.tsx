@@ -4,7 +4,7 @@ import { PRICE_LABEL } from "@/lib/constants";
 
 const INCLUDED = [
   "A monthly Cover, Cushion, and Crush plan",
-  "Debt payoff dates, smallest balance first",
+  "Debt payoff: small balances first, then the highest interest rate",
   "Emergency fund steps: 1 month, then 3, then 6",
   "A simple spending log on your phone",
   "The four-account payday routine",

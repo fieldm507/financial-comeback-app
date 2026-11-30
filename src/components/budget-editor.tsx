@@ -32,6 +32,7 @@ export function BudgetEditor({
   lines,
   debts,
   emergencyFundCents,
+  smallDebtCents,
   carried,
 }: {
   year: number;
@@ -41,6 +42,7 @@ export function BudgetEditor({
   lines: EditorLine[];
   debts: DebtInput[];
   emergencyFundCents: number;
+  smallDebtCents: number;
   carried: boolean;
 }) {
   const router = useRouter();
@@ -62,14 +64,14 @@ export function BudgetEditor({
   const left = income - planned;
   const crush = sum(items.filter((line) => line.bucket === "crush").map((line) => line.plannedCents));
   const cover = sum(items.filter((line) => line.bucket === "cover").map((line) => line.plannedCents));
-  const projection = projectPayoff(debts, crush);
+  const projection = projectPayoff(debts, crush, smallDebtCents);
   const fund = cushionProgress(cover, emergencyFundCents);
   const debtFree = (() => {
     if (!projection.months || projection.months <= 0) return null;
     const when = addMonths(year, month, projection.months - 1);
     return formatMonth(when.year, when.month);
   })();
-  const sooner = projectPayoff(debts, crush + 5000);
+  const sooner = projectPayoff(debts, crush + 5000, smallDebtCents);
   const monthsSooner =
     projection.months && sooner.months && sooner.months < projection.months
       ? projection.months - sooner.months

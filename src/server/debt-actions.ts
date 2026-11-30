@@ -116,7 +116,7 @@ export async function logPayment(input: {
         userId: user.id,
         bucket: "crush",
         group: "extra",
-        name: "Extra on the smallest debt",
+        name: "Extra debt payment",
         plannedCents: 0,
         sortOrder: 100,
       },

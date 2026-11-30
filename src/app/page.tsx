@@ -15,7 +15,7 @@ const STEPS = [
   },
   {
     title: "Crush",
-    text: "Whatever is left goes on debt, on top of the minimums. Smallest balance first.",
+    text: "Whatever is left goes on debt, on top of the minimums. Small balances first, then the highest interest rate.",
   },
 ];
 

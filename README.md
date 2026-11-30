@@ -6,7 +6,7 @@ The plan has three jobs:
 
 - **Cover** — bills and everyday spending (groceries, gas, date night, and gifts count)
 - **Cushion** — the emergency fund, built in steps: 1 month of expenses, then 3, then 6
-- **Crush** — extra money on debt, on top of the minimums, smallest balance first
+- **Crush** — extra money on debt, on top of the minimums. Small balances first, then the highest interest rate
 
 It also includes a spending log, a payday routine for four bank accounts, and a year-by-year history.
 
@@ -92,7 +92,7 @@ They can cancel in the billing portal before day 30 and pay nothing. If they can
 6. On payday, follow the four-account transfers.
 7. Once a month, use the money meeting — especially if there’s a partner.
 
-Debts are paid smallest balance first. If two balances match, the higher interest rate goes first. When a debt is gone, its minimum rolls onto the next one.
+Debts at or under a cutoff ($2,000 to start, and you can change it) are paid smallest balance first. After those are gone, the extra goes to the highest interest rate, then the next highest. When a debt is gone, its minimum rolls onto the next one in that order.
 
 One month of expenses is whatever is in Cover.
 

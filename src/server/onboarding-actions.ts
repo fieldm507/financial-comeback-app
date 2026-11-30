@@ -155,7 +155,7 @@ export async function completeOnboarding(input: {
         userId: user.id,
         bucket: "crush",
         group: "extra",
-        name: "Extra on the smallest debt",
+        name: "Extra debt payment",
         plannedCents: crush.cents,
         sortOrder: sort++,
       });

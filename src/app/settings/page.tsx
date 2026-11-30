@@ -19,6 +19,7 @@ export default async function SettingsPage() {
           partnerName: user.partnerName,
           payFrequency: frequency,
           paycheckCents: user.paycheckCents,
+          smallDebtThresholdCents: user.smallDebtThresholdCents,
           timeZone: user.timeZone,
           subscriptionStatus: user.subscriptionStatus,
           trialEndsAt: user.trialEndsAt?.toISOString() ?? null,

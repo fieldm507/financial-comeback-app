@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s · Financial Comeback",
   },
   description:
-    "A simpler monthly budget for people getting out of debt. Cover the bills, build a cushion, and crush the smallest balance first.",
+    "A simpler monthly budget for people getting out of debt. Cover the bills, build a cushion, and crush small balances first, then the highest interest rate.",
   applicationName: "Financial Comeback",
   manifest: "/manifest.webmanifest",
   appleWebApp: {

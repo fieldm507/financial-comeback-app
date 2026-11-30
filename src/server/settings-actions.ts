@@ -13,6 +13,7 @@ export async function updateProfile(input: {
   payFrequency: string;
   paycheckCents: number;
   timeZone: string;
+  smallDebtThresholdCents: number;
 }) {
   const user = await requireUser();
   const name = cleanName(input.name, "name");
@@ -21,6 +22,8 @@ export async function updateProfile(input: {
   if ("error" in frequency) return frequency;
   const paycheck = cleanCents(input.paycheckCents);
   if ("error" in paycheck) return paycheck;
+  const cutoff = cleanCents(input.smallDebtThresholdCents);
+  if ("error" in cutoff) return cutoff;
   const zone = input.timeZone.trim() || user.timeZone;
   try {
     Intl.DateTimeFormat("en-US", { timeZone: zone }).format(new Date());
@@ -34,8 +37,21 @@ export async function updateProfile(input: {
       partnerName: input.partnerName.trim().replace(/\s+/g, " ").slice(0, 60),
       payFrequency: frequency.frequency,
       paycheckCents: paycheck.cents,
+      smallDebtThresholdCents: cutoff.cents,
       timeZone: zone,
     },
+  });
+  refreshMoney();
+  return { ok: true as const, message: "Saved." };
+}
+
+export async function setSmallDebtThreshold(cents: number) {
+  const user = await requireUser();
+  const cutoff = cleanCents(cents);
+  if ("error" in cutoff) return cutoff;
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { smallDebtThresholdCents: cutoff.cents },
   });
   refreshMoney();
   return { ok: true as const, message: "Saved." };

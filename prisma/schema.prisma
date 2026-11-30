@@ -21,6 +21,7 @@ model User {
   payFrequency           String    @default("biweekly")
   paycheckCents          Int       @default(0)
   emergencyFundCents     Int       @default(0)
+  smallDebtThresholdCents Int      @default(200000)
   openedIncome           Boolean   @default(false)
   openedRecurring        Boolean   @default(false)
   openedPersonal         Boolean   @default(false)
