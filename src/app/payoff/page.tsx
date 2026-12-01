@@ -16,9 +16,11 @@ const lato = Lato({ subsets: ["latin"], weight: ["400", "700"], variable: "--pw-
 const script = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--pw-script" });
 
 const CHECKOUT = "https://domoremethod.mysamcart.com/checkout/1148579";
-const TITLE = "The Payoff System: How To Take Control Of Debt On A Regular Income";
+const PRODUCT = "The Financial Comeback System";
+const SUBTITLE = "How I Paid Off Over 70k on a 60k Salary";
+const TITLE = `${PRODUCT}: ${SUBTITLE}`;
 const DESCRIPTION =
-  "I paid off $70,000 of debt in 24 months on a $60,000 salary. The Payoff System is the 61-page guide with the exact 5-step order I followed. $27, one time.";
+  "I paid off $70,000 of debt in 24 months on a $60,000 salary. The Financial Comeback System is the 61-page guide with the exact 5-step order I followed. $37, one time.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Financial Comeback with Mark` },
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
         url: "https://financialcomeback.app/sales/collage.webp",
         width: 1400,
         height: 776,
-        alt: "The Payoff System guide, 5-step roadmap, worksheets, progress checklist, and the Financial Comeback app",
+        alt: "The Financial Comeback System guide, 5-step roadmap, worksheets, progress checklist, and the Financial Comeback app",
       },
     ],
   },
@@ -56,10 +58,19 @@ function Cta({ children, coral = false }: { children: React.ReactNode; coral?: b
   );
 }
 
+function PriceLine() {
+  return (
+    <p className={styles.priceLine}>
+      <span className={styles.valueLabel}>Total value</span> <s className={styles.strike}>$97</s>{" "}
+      <strong className={styles.priceNow}>$37</strong>
+    </p>
+  );
+}
+
 function Check() {
   return (
     <svg className={styles.check} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="12" fill="#D66F53" />
+      <circle cx="12" cy="12" r="12" fill="#1F7A5A" />
       <path
         d="M6.8 12.6l3.4 3.3 7-7.2"
         stroke="#fff"
@@ -72,7 +83,7 @@ function Check() {
   );
 }
 
-function Arrow({ color = "#D66F53", flip = false }: { color?: string; flip?: boolean }) {
+function Arrow({ color = "#B35C0C", flip = false }: { color?: string; flip?: boolean }) {
   return (
     <svg
       className={styles.arrow}
@@ -116,7 +127,7 @@ function Pic({ src, alt, w, h, className, priority }: {
 
 const INCLUDED: { lead: string; text: React.ReactNode }[] = [
   {
-    lead: "The Payoff System guide (61 pages):",
+    lead: "The Financial Comeback System guide (61 pages):",
     text: (
       <>
         my whole story and the full system, written the way I'd explain it to a friend. Every step has a
@@ -153,7 +164,7 @@ const INCLUDED: { lead: string; text: React.ReactNode }[] = [
     ),
   },
   {
-    lead: "The Payoff System progress checklist:",
+    lead: "The Financial Comeback System progress checklist:",
     text: (
       <>
         fifteen milestones from "four accounts open" to "debt free!" with a spot to write the date you hit
@@ -188,7 +199,7 @@ const HELPS_RIGHT = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: "What exactly do I get?",
-    a: "The 61-page Payoff System PDF guide with the 5-step roadmap, the CCC method, six fill-in worksheets, and a progress checklist. Inside the guide is a link and QR code to start the Financial Comeback app with your first month free.",
+    a: "The 61-page Financial Comeback System PDF guide with the 5-step roadmap, the CCC method, six fill-in worksheets, and a progress checklist. Inside the guide is a link and QR code to start the Financial Comeback app with your first month free.",
   },
   {
     q: "How do I get it?",
@@ -196,7 +207,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is this a one-time payment?",
-    a: "Yes. The guide is $27 once. The app is separate and optional: your first month is free, then it's $9/month until you cancel.",
+    a: "Yes. The guide is $37 once. The app is separate and optional: your first month is free, then it's $9/month until you cancel.",
   },
   {
     q: "My income isn't the same every month. Will this still work?",
@@ -223,7 +234,10 @@ export default function PayoffSalesPage() {
       {/* Sticky top bar */}
       <div className={styles.bar}>
         <span className={styles.barText}>
-          <strong>The Payoff System</strong> · $27 today<span className={styles.barExtra}> · Instant access</span>
+          <strong>
+            <span className={styles.barExtra}>The </span>Financial Comeback System
+          </strong>{" "}
+          · $37<span className={styles.barExtra}> today · Instant access</span>
         </span>
         <a className={styles.barBtn} href={CHECKOUT}>
           GET IT NOW
@@ -235,9 +249,11 @@ export default function PayoffSalesPage() {
         <div className={styles.wordmark}>
           Financial Comeback <span>with Mark</span>
         </div>
-        <h1 className={styles.heroTitle}>{TITLE}</h1>
+        <h1 className={styles.heroTitle}>
+          {PRODUCT}:<span className={styles.heroTitleSub}>{SUBTITLE}</span>
+        </h1>
         <p className={styles.heroSub}>
-          I paid off $70,000 of debt in 24 months on a $60,000 salary. Here's the exact order I followed.
+          Not with a bigger paycheck. Here's the exact order I followed to pay off $70,000 of debt in 24 months.
         </p>
         <Pic
           src="collage"
@@ -245,24 +261,25 @@ export default function PayoffSalesPage() {
           h={776}
           priority
           className={styles.heroImg}
-          alt="The Payoff System guide, 5-step roadmap, fill-in worksheets, progress checklist, and the Financial Comeback app"
+          alt="The Financial Comeback System guide, 5-step roadmap, fill-in worksheets, progress checklist, and the Financial Comeback app"
         />
         <p className={styles.lead}>
-          The Payoff System is{" "}
+          The Financial Comeback System is{" "}
           <strong className={styles.coral}>the simple 5-step plan I'd follow if I had to start over today</strong>.
           It works even if you barely have anything left after bills, you've tried budgeting before and quit,
           or you don't know which debt to pay first <em>(one-time payment, yours to keep)</em>.
         </p>
-        <Cta>GET THE PAYOFF SYSTEM FOR $27!</Cta>
+        <PriceLine />
+        <Cta>GET THE FINANCIAL COMEBACK SYSTEM FOR $37!</Cta>
       </section>
 
       {/* 2. Story: image left, text right */}
       <section className={`${styles.sec} ${styles.white}`}>
         <div className={styles.split}>
           <figure className={styles.splitImg}>
-            <Pic src="pdf-cover" w={600} h={900} className={styles.cover} alt="The Payoff System guide cover" />
+            <Pic src="pdf-cover" w={600} h={900} className={styles.cover} alt="The Financial Comeback System guide cover" />
             <figcaption className={styles.caption}>
-              The Payoff System: the exact order I followed, in one 61-page guide.
+              The Financial Comeback System: the exact order I followed, in one 61-page guide.
             </figcaption>
           </figure>
           <div className={styles.splitText}>
@@ -281,7 +298,7 @@ export default function PayoffSalesPage() {
               For the first time, I've put the whole thing into one guide, step by step, in the exact order I'd
               do it again.
             </p>
-            <Cta coral>YES, I WANT THE PAYOFF SYSTEM!</Cta>
+            <Cta coral>YES, I WANT THE FINANCIAL COMEBACK SYSTEM!</Cta>
           </div>
         </div>
       </section>
@@ -289,8 +306,8 @@ export default function PayoffSalesPage() {
       {/* 3. What's included box */}
       <section className={`${styles.sec} ${styles.blush} ${styles.boxSec}`}>
         <div className={styles.box}>
-          <Pic src="collage" w={1400} h={776} className={styles.boxImg} alt="Everything inside The Payoff System" />
-          <h2 className={styles.boxTitle}>What's Included In The Payoff System?</h2>
+          <Pic src="collage" w={1400} h={776} className={styles.boxImg} alt="Everything inside The Financial Comeback System" />
+          <h2 className={styles.boxTitle}>What's Included In The Financial Comeback System?</h2>
           <ul className={styles.checks}>
             {INCLUDED.map((item) => (
               <li key={item.lead}>
@@ -301,7 +318,9 @@ export default function PayoffSalesPage() {
               </li>
             ))}
           </ul>
-          <p className={styles.price}>Price: $27</p>
+          <p className={styles.price}>
+            Total value <s className={styles.strike}>$97</s> <span className={styles.priceNow}>Today: $37</span>
+          </p>
           <div className={styles.boxBtn}>
             <Cta>I'M READY TO START!</Cta>
           </div>
@@ -331,7 +350,7 @@ export default function PayoffSalesPage() {
           Your first month is free. After that it's $9/month, and you can cancel anytime in Settings. The app is
           optional, because the worksheets work on their own.
         </p>
-        <Cta>GET THE PAYOFF SYSTEM + FREE MONTH!</Cta>
+        <Cta>GET THE SYSTEM + MY FREE APP MONTH!</Cta>
       </section>
 
       {/* 5. How it works */}
@@ -381,7 +400,7 @@ export default function PayoffSalesPage() {
           className={styles.proofImg}
           alt="Mark's redacted payoff screenshots: used vehicle loan paid off, Visa Platinum paid off and closed, Chase Freedom paid off and closed, $8,999.80 in payment plans paid in full"
         />
-        <Cta>GET THE PAYOFF SYSTEM FOR $27!</Cta>
+        <Cta>GET THE FINANCIAL COMEBACK SYSTEM FOR $37!</Cta>
         <p className={styles.note}>
           <strong>
             <em>Note:</em>
@@ -424,7 +443,7 @@ export default function PayoffSalesPage() {
 
       {/* 9. Benefits, two columns */}
       <section className={`${styles.sec} ${styles.mint}`}>
-        <h2 className={styles.h2Green}>The Payoff System will help you…</h2>
+        <h2 className={styles.h2Green}>The Financial Comeback System will help you…</h2>
         <div className={styles.twoCol}>
           {[HELPS_LEFT, HELPS_RIGHT].map((col, i) => (
             <ul key={i} className={styles.miniChecks}>
@@ -438,7 +457,7 @@ export default function PayoffSalesPage() {
           ))}
         </div>
         <p className={styles.italicLine}>…one step at a time.</p>
-        <Cta>YES, I WANT THE PAYOFF SYSTEM!</Cta>
+        <Cta>YES, I WANT THE FINANCIAL COMEBACK SYSTEM!</Cta>
       </section>
 
       {/* 10. Question section: image left */}
@@ -482,11 +501,11 @@ export default function PayoffSalesPage() {
           </p>
         </div>
         <Arrow />
-        <Pic src="item-1-guide" w={700} h={520} className={styles.rowImg} alt="The Payoff System guide" />
+        <Pic src="item-1-guide" w={700} h={520} className={styles.rowImg} alt="The Financial Comeback System guide" />
       </section>
       <section className={`${styles.row} ${styles.rowRev} ${styles.blush}`}>
-        <Pic src="item-5-checklist" w={700} h={520} className={styles.rowImg} alt="The Payoff System progress checklist" />
-        <Arrow color="#13B38B" flip />
+        <Pic src="item-5-checklist" w={700} h={520} className={styles.rowImg} alt="The Financial Comeback System progress checklist" />
+        <Arrow color="#1F7A5A" flip />
         <div className={styles.rowText}>
           <h3 className={styles.coral}>Fifteen milestones, from "four accounts open" to "debt free!":</h3>
           <p>
@@ -511,7 +530,7 @@ export default function PayoffSalesPage() {
             </li>
           ))}
         </ul>
-        <Cta>GET THE PAYOFF SYSTEM FOR $27!</Cta>
+        <Cta>GET THE FINANCIAL COMEBACK SYSTEM FOR $37!</Cta>
       </section>
 
       {/* 13. Final close */}
@@ -523,9 +542,10 @@ export default function PayoffSalesPage() {
             payoff order.
           </strong>
         </p>
-        <Cta>GET THE PAYOFF SYSTEM FOR $27!</Cta>
+        <PriceLine />
+        <Cta>GET THE FINANCIAL COMEBACK SYSTEM FOR $37!</Cta>
         <p className={styles.fine}>
-          $27 one-time payment · Instant access · 30-day money-back guarantee
+          $37 one-time payment · Instant access · 30-day money-back guarantee
         </p>
       </section>
 
