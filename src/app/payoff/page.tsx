@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Anton, Lato, Lora, Montserrat, Mrs_Saint_Delafield } from "next/font/google";
+import { MetaPixel } from "./meta-pixel";
 import styles from "./payoff.module.css";
 
 const lora = Lora({
@@ -231,6 +232,7 @@ export default function PayoffSalesPage() {
   const fontVars = [lora.variable, montserrat.variable, anton.variable, lato.variable, script.variable].join(" ");
   return (
     <div className={`${styles.page} ${fontVars}`}>
+      <MetaPixel />
       {/* Sticky top bar */}
       <div className={styles.bar}>
         <span className={styles.barText}>
