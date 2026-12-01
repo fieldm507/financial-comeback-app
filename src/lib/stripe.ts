@@ -88,6 +88,10 @@ export async function createCheckoutSession(user: {
       ...(includeTrial ? { trial_period_days: TRIAL_DAYS } : {}),
     },
     payment_method_collection: "always",
+    // Stripe turns Managed Payments (Stripe as merchant of record) on by default
+    // for new accounts, and it rejects products without a tax code. Keep standard
+    // Checkout unless STRIPE_MANAGED_PAYMENTS=true is set on purpose.
+    managed_payments: { enabled: process.env.STRIPE_MANAGED_PAYMENTS === "true" },
     allow_promotion_codes: true,
     success_url: `${appUrl()}/path?checkout=success`,
     cancel_url: `${appUrl()}/paywall?checkout=cancel`,
