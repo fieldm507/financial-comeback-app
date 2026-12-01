@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth-token";
 
+const SALES_PATH = "/payoff";
+
 const PUBLIC_PATHS = new Set([
   "/",
   "/login",
@@ -15,6 +17,21 @@ const PUBLIC_PATHS = new Set([
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The /payoff sales page is for signed-out visitors only. Signed-in app
+  // users get sent back into the app (the /login page routes them to their
+  // home screen, onboarding, or paywall).
+  if (pathname === SALES_PATH || pathname === `${SALES_PATH}/`) {
+    const salesToken = request.cookies.get(SESSION_COOKIE)?.value;
+    if (salesToken && (await verifySession(salesToken))) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/login";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
+
   if (PUBLIC_PATHS.has(pathname)) return NextResponse.next();
 
   const token = request.cookies.get(SESSION_COOKIE)?.value;
