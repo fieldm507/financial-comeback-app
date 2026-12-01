@@ -15,7 +15,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--pw-anton" 
 const lato = Lato({ subsets: ["latin"], weight: ["400", "700"], variable: "--pw-lato" });
 const script = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--pw-script" });
 
-const CHECKOUT = "https://domoremethod.mysamcart.com/checkout/1148579";
+const CHECKOUT = "https://domoremethod.samcart.com/products/how-i-paid-off-over-70k-on-a-60k-salary";
 const PRODUCT = "The Financial Comeback System";
 const SUBTITLE = "How I Paid Off Over 70k on a 60k Salary";
 const TITLE = `${PRODUCT}: ${SUBTITLE}`;
