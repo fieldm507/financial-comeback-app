@@ -32,13 +32,15 @@ export async function startCheckout() {
     redirect("/path");
   }
 
+  // redirect() works by throwing, so it must stay outside the try/catch.
+  let url: string;
   try {
-    const url = await createCheckoutSession(user);
-    redirect(url);
+    url = await createCheckoutSession(user);
   } catch (error) {
     console.error(error);
     return { error: "Stripe couldn't start checkout. Check the price and secret key, then try again." };
   }
+  redirect(url);
 }
 
 export async function openBillingPortal() {
@@ -49,9 +51,9 @@ export async function openBillingPortal() {
   if (!user.stripeCustomerId) {
     return { error: "Start the free month first, then you can manage the subscription." };
   }
+  let url: string;
   try {
-    const url = await createPortalSession(user.stripeCustomerId);
-    redirect(url);
+    url = await createPortalSession(user.stripeCustomerId);
   } catch (error) {
     console.error(error);
     return {
@@ -59,6 +61,7 @@ export async function openBillingPortal() {
         "The billing portal isn't ready. In Stripe, turn on the customer portal and allow cancellation.",
     };
   }
+  redirect(url);
 }
 
 export async function cancelDemoSubscription() {
