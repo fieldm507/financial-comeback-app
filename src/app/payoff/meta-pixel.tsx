@@ -15,9 +15,8 @@ export function MetaPixel() {
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a[href*='samcart.com/products/']");
       if (!link) return;
-      const w = window as unknown as { fbq?: Fbq; oaiq?: Fbq };
-      if (typeof w.fbq === "function") w.fbq("track", "InitiateCheckout", { value: 37, currency: "USD" });
-      if (w.oaiq) w.oaiq("measure", "checkout_started", { type: "contents" });
+      const fbq = (window as unknown as { fbq?: Fbq }).fbq;
+      if (typeof fbq === "function") fbq("track", "InitiateCheckout", { value: 37, currency: "USD" });
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
